@@ -190,7 +190,7 @@
       gnomeExtensions.gsconnect
       gnomeExtensions.night-theme-switcher
       gnomeExtensions.in-picture
-      gnomeExtensions.mpris-label
+      gnomeExtensions.now-playing-card
       gnomeExtensions.removable-drive-menu
       mission-center # replace gnome-system-monitor
     ];
