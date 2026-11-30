@@ -2,9 +2,6 @@ name: Validate flake
 
 on:
   pull_request:
-  push:
-    branches:
-      - main
 
 permissions:
   contents: read
@@ -22,7 +19,6 @@ jobs:
         run: nix flake check ./ci --override-input nixos-config path:$(pwd)
 
   validate-profiles:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     needs: [validate-syntax]
     timeout-minutes: 30
@@ -36,16 +32,8 @@ jobs:
           nix eval "./ci#nixosConfigurations.${{ matrix.system }}.config.system.build.toplevel.drvPath" \
             --override-input nixos-config "path:$(pwd)"
 
-  validate:
-    if: always() && github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    needs: [validate-syntax, validate-profiles]
-    steps:
-      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
-        run: exit 1
-
   validate-gnome-extensions:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.base_ref == 'main'
     runs-on: ubuntu-latest
     env:
       HOST: home
@@ -116,3 +104,11 @@ jobs:
           done < <(jq -r '.extensions[] | [.name, .uuid, .drv] | @tsv' "$json")
 
           exit $fail
+
+  validate:
+    if: always()
+    runs-on: ubuntu-latest
+    needs: [validate-syntax, validate-profiles, validate-gnome-extensions]
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
