@@ -7,14 +7,24 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  validate-syntax:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@main
-
       - name: Validate flake
         run: nix flake check ./ci --override-input nixos-config path:$(pwd)
+
+  validate-profiles:
+    runs-on: ubuntu-latest
+    needs: [validate-syntax]
+    strategy:
+      matrix:
+        system: [mini, home, gaming]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: DeterminateSystems/nix-installer-action@main
+      - run: |
+          nix eval --strict "./ci#nixosConfigurations.${{ matrix.system }}"
