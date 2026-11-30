@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   allUsers = builtins.attrNames config.users.users;
@@ -8,7 +13,7 @@ in
   options.features.printing.enable = lib.mkEnableOption "Printing drivers";
 
   config = lib.mkIf config.features.printing.enable {
-  
+
     # Enable CUPS to print documents.
     services = {
       printing = {
@@ -34,7 +39,7 @@ in
       # Enable autodiscovery from network
       avahi = {
         enable = true;
-        nssmdns4 = true;     # enables mDNS discovery of network printers
+        nssmdns4 = true; # enables mDNS discovery of network printers
         openFirewall = true; # required to receive mDNS announcements
       };
 
@@ -43,7 +48,6 @@ in
 
       udev.packages = with pkgs; [
         sane-airscan
-        utsushi
       ];
     };
 
@@ -52,7 +56,6 @@ in
       extraBackends = with pkgs; [
         sane-airscan
         epkowa
-        utsushi
       ];
       #disabledDefaultBackends = [ "escl" ];
     };
