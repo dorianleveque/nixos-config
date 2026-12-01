@@ -8,7 +8,6 @@ permissions:
 
 jobs:
   validate-syntax:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -33,7 +32,7 @@ jobs:
             --override-input nixos-config "path:$(pwd)"
 
   validate-gnome-extensions:
-    if: github.base_ref == 'main'
+    if: github.base_ref == 'stable'
     runs-on: ubuntu-latest
     env:
       HOST: home
