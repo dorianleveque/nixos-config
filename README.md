@@ -8,7 +8,7 @@
 >
 > Le fait qu'un canal soit marqué `failure` ne signifie pas qu'il est impossible à installer.
 > Nixos a testé sa version stable au préalable.
-> Cela signifie que certaines des fonctionnalités que nous avons testées de notre côté ne fonctionnent pas et que la qualité souhaitée n'a pas encore été atteinte.
+> Cela signifie que certaines des fonctionnalités testées de ce projet ne fonctionnent pas et que la qualité souhaitée n'a pas encore été atteinte.
 
 
 ## Comment puis-je utiliser cette configuration sur mon système ?
