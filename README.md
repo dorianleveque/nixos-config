@@ -1,3 +1,16 @@
+## État des canaux de distribution
+
+![stable channel quality](https://badgen.net/github/checks/dorianleveque/nixos-config/stable?icon=nixos&label=stable)
+![next channel quality](https://badgen.net/github/checks/dorianleveque/nixos-config/next?icon=nixos&label=next)
+
+> [!NOTE]
+> Un canal en bon état de fonctionnement signifie que les fonctionnalités testées sont opérationnelles.
+>
+> Le fait qu'un canal soit marqué `failure` ne signifie pas qu'il est impossible à installer.
+> Nixos a testé sa version stable au préalable.
+> Cela signifie que certaines des fonctionnalités testées de ce projet ne fonctionnent pas et que la qualité souhaitée n'a pas encore été atteinte.
+
+
 ## Comment puis-je utiliser cette configuration sur mon système ?
 
 > Prérequis: Installer NixOS sur la machine.
@@ -5,7 +18,7 @@
 Créez le fichier `/etc/nixos/flake.nix` et ajoutez-y les lignes suivantes :
 ```nix
 {
-  inputs.nixos-config.url = "github:dorianleveque/nixos-config/main";
+  inputs.nixos-config.url = "github:dorianleveque/nixos-config/stable";
 
   outputs = { nixos-config, ... }: {
     nixosConfigurations = nixos-config.lib.mkSystems {
@@ -17,7 +30,18 @@ Créez le fichier `/etc/nixos/flake.nix` et ajoutez-y les lignes suivantes :
   };
 }
 ```
-Remplacez `MACHINE_ID` par l'identifiant de la machine généré après installation:
+
+> [!NOTE]
+> Vous pouvez tester la prochaine version en modifiant l'entrée
+> `github:dorianleveque/nixos-config/stable` par `github:dorianleveque/nixos-config/next`
+>
+> États des canaux:
+> ![stable channel quality](https://badgen.net/github/checks/dorianleveque/nixos-config/stable?icon=nixos&label=stable)
+> ![next channel quality](https://badgen.net/github/checks/dorianleveque/nixos-config/next?icon=nixos&label=next)
+
+> [!WARNING]
+> Remplacez `MACHINE_ID` par l'identifiant de la machine généré après installation:
+
 ```bash
 cat /etc/machine_id
 ```
@@ -83,7 +107,7 @@ sudo nixos-rebuild switch --flake "/etc/nixos#$(systemd-machine-id-setup --print
 
 ### Erreur EXT4 sur NixOS
 
-Si le menu de secours du stage 1 de NixOS s'affiche lors du démmarage du PC avec ce message 
+Si le menu de secours du stage 1 de NixOS s'affiche lors du démmarage du PC avec ce message
 
 ```
 <<< NixOS Stage 1 >>>
