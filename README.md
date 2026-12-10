@@ -71,8 +71,8 @@ sudo nixos-rebuild switch --flake "/etc/nixos#$(systemd-machine-id-setup --print
 | networking                     |  ✅️  |  ✅️  |   ✅️   |
 | pipewire                       |  ✅️  |  ✅️  |   ✅️   |
 | system / auto update           |  ✅️  |  ✅️  |   ✅️   |
-| desktop environment - gnome    |  ❌️  |  ✅️  |   ✅️   |
-| desktop environment - hyprland |  ❌️  |  ✅️  |   ✅️   |
+| desktop environment - gnome    |  ❌️   |  ✅️  |   ✅️   |
+| desktop environment - hyprland |  ❌️   |  ✅️  |   ✅️   |
 | android webcam                 |      |  ✅️  |   ✅️   |
 | firefox                        |      |  ✅️  |   ✅️   |
 | flathub                        |      |  ✅️  |   ✅️   |
@@ -85,19 +85,19 @@ sudo nixos-rebuild switch --flake "/etc/nixos#$(systemd-machine-id-setup --print
 
 | Profils                        | mini | home | gaming |
 |:-------------------------------|:----:|:----:|:------:|
-| bottles                        |  ❌️  |  ❌️  |   ✅️   |
-| discord                        |  ❌️  |  ❌️  |   ✅️   |
-| fastfetch                      |  ✅️  |  ✅️  |   ✅️   |
-| fragments                      |  ❌️  |  ✅️  |   ✅️   |
-| gnome-secrets                  |  ❌️  |  ✅️  |   ✅️   |
-| onlyoffice                     |  ❌️  |  ✅️  |   ✅️   |
-| parabolic                      |  ❌️  |  ✅️  |   ✅️   |
-| pinta                          |  ❌️  |  ✅️  |   ✅️   |
-| shortwave                      |  ❌️  |  ✅️  |   ✅️   |
-| signal                         |  ❌️  |  ✅️  |   ✅️   |
-| tagger                         |  ❌️  |  ✅️  |   ✅️   |
-| thunderbird                    |  ❌️  |  ✅️  |   ✅️   |
-| upscaler                       |  ❌️  |  ✅️  |   ✅️   |
+| bottles                        |  ❌️   |  ❌️   |   ✅️  |
+| discord                        |  ❌️   |  ❌️   |   ✅️  |
+| fastfetch                      |  ✅️  |  ✅️  |   ✅️  |
+| fragments                      |  ❌️   |  ✅️  |   ✅️  |
+| gnome-secrets                  |  ❌️   |  ✅️  |   ✅️  |
+| onlyoffice                     |  ❌️   |  ✅️  |   ✅️  |
+| parabolic                      |  ❌️   |  ✅️  |   ✅️  |
+| pinta                          |  ❌️   |  ✅️  |   ✅️  |
+| shortwave                      |  ❌️   |  ✅️  |   ✅️  |
+| signal                         |  ❌️   |  ✅️  |   ✅️  |
+| tagger                         |  ❌️   |  ✅️  |   ✅️  |
+| thunderbird                    |  ❌️   |  ✅️  |   ✅️  |
+| upscaler                       |  ❌️   |  ✅️  |   ✅️  |
 
 
 ## Dépannage
