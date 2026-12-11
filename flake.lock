@@ -3,11 +3,11 @@
     "mybash": {
       "flake": false,
       "locked": {
-        "lastModified": 1782841449,
-        "narHash": "sha256-zRnlis2q6bgGC9wo2Hboe8+EYO28R7tEUonT+OqhN9I=",
+        "lastModified": 1796474120,
+        "narHash": "sha256-rLA+UBbG4qaK9WFx0Se6gT0cLbSTU7bDaj5OYfz5E+w=",
         "owner": "dorianleveque",
         "repo": "mybash",
-        "rev": "963e3f2031aa2ba2177bcacf5bc75162237aa0b9",
+        "rev": "37d2ee3d972c7c8572f83af237fca0541e1b45d7",
         "type": "github"
       },
       "original": {
@@ -18,16 +18,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1793183032,
-        "narHash": "sha256-56mFMf8heLNfYhcgbrh4GpN5x+G9JOfTFXZC3n6w0qM=",
+        "lastModified": 1796288735,
+        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "08d3a97586f6b6343b3b5e799980773629432610",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.05",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
