@@ -123,10 +123,20 @@
         RequestedLocales = "fr";
         SearchBar = "unified";
         SearchEngines = {
-          Default = "Google";
+          Default = "Brave";
+          Add = [
+            {
+              Alias = "@brave";
+              Description = "Recherchez sur le Web de façon anonyme. Résultats utiles et réponses IA issus d'un index indépendant, sans traçage, sans profilage ni Big Tech.";
+              Method = "Get";
+              Name = "Brave";
+              URLTemplate = "https://search.brave.com/search?q={searchTerms}";
+            }
+          ];
           Remove = [
             "Bing"
             "eBay"
+            "DuckDuckGo"
           ];
         };
         ShowHomeButton = false;
