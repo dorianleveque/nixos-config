@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   boot = {
@@ -29,8 +29,8 @@
     plymouth.enable = true;
     
     # Fix the animation resolution
-    initrd.kernelModules = [ "amdgpu" ];
-    kernelModules = [ "amdgpu" ];
+    initrd.kernelModules =
+      lib.mkIf (builtins.elem "amdgpu" config.boot.kernelModules) [ "amdgpu" ];
   };
   
   hardware.graphics.enable = true;
