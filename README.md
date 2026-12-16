@@ -63,13 +63,15 @@ sudo nixos-rebuild switch --flake "/etc/nixos#$(systemd-machine-id-setup --print
 ```
 
 Le chargement anticipé du pilote AMDGPU est activé si `amdgpu` figure dans
-`boot.kernelModules` de la configuration matérielle. Sur une machine AMD,
-ajoutez `amdgpu` à la liste existante dans `/etc/nixos/hardware-configuration.nix`
-(ou créez cette option si elle n'existe pas) :
+`boot.kernelModules` de la configuration propre à la machine. Sur une machine
+équipée d'un GPU AMD, ajoutez cette option dans le fichier donné à
+`configuration-file` (par exemple `/etc/nixos/configuration.nix`) :
 ```nix
 boot.kernelModules = [ "amdgpu" ];
 ```
-Si cette option existe déjà, ajoutez simplement `"amdgpu"` à sa liste.
+Si cette option existe déjà dans ce fichier, ajoutez simplement `"amdgpu"` à sa
+liste. Le réglage du microcode AMD concerne le processeur et n'indique pas la
+présence d'un GPU AMD.
 
 ## Profils disponibles
 
