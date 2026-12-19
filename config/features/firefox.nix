@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   options.features.firefox.enable = lib.mkEnableOption "Firefox preconfig";
@@ -10,7 +15,7 @@
       policies = {
         # Disable auto update (update are controlled by nix)
         DisableAppUpdate = true;
-        
+
         # Disable adding a shortcut to the Nixos manual in the Firefox bookmarks.
         NoDefaultBookmarks = true;
 
@@ -26,23 +31,17 @@
           EmailTracking = true;
           Fingerprinting = true;
           SuspectedFingerprinting = true;
-          Value= true;
+          Value = true;
         };
         ExtensionSettings = {
           "firefox@ghostery.com" = {
             install_url = "https://addons.mozilla.org/firefox/downloads/latest/ghostery/latest.xpi";
-              installation_mode = "force_installed";
-              default_area = "menupanel";
-              private_browsing = true;
-              updates_disabled = false;
-          };
-          "{a218c3db-51ef-4170-804b-eb053fc9a2cd}" = {
-            install_url = "https://addons.mozilla.org/firefox/downloads/latest/qr-code-address-bar/latest.xpi";
             installation_mode = "force_installed";
-            default_area = "navbar";
+            default_area = "menupanel";
             private_browsing = true;
             updates_disabled = false;
           };
+
         };
         FirefoxHome = {
           Highlights = false;
@@ -70,7 +69,7 @@
           SafeBrowsing = false;
         };
         HttpsOnlyMode = "force_enabled";
-        
+
         # Disable password saving
         DisablePasswordReveal = false;
         OfferToSaveLogins = false;
@@ -83,13 +82,13 @@
 
         # Allow printing
         PrintingEnabled = true;
-        
+
         # Force pip in Firefox with picture gnome extension
         PictureInPicture = {
           Enabled = true;
           Locked = true;
         };
-        
+
         Preferences = {
           "browser.display.document_color_use" = {
             Value = 0;
@@ -124,8 +123,21 @@
         RequestedLocales = "fr";
         SearchBar = "unified";
         SearchEngines = {
-          Default = "Google";
-          Remove = ["Bing" "eBay"];
+          Default = "Brave";
+          Add = [
+            {
+              Alias = "@brave";
+              Description = "Recherchez sur le Web de façon anonyme. Résultats utiles et réponses IA issus d'un index indépendant, sans traçage, sans profilage ni Big Tech.";
+              Method = "Get";
+              Name = "Brave";
+              URLTemplate = "https://search.brave.com/search?q={searchTerms}";
+            }
+          ];
+          Remove = [
+            "Bing"
+            "eBay"
+            "DuckDuckGo"
+          ];
         };
         ShowHomeButton = false;
         TranslateEnabled = true;
