@@ -2,7 +2,6 @@
   description = "Configuration NixOS commune";
 
   inputs = {
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable"; # unstable channel
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11"; # stable channel
     mybash = {
       url = "github:dorianleveque/mybash";
@@ -14,13 +13,11 @@
     {
       self,
       nixpkgs,
-      nixpkgs-unstable,
       mybash,
     }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
-      pkgs-unstable = nixpkgs-unstable.legacyPackages.${system};
     in
     {
       formatter.${system} = pkgs.nixfmt;
@@ -30,12 +27,7 @@
         nixpkgs.lib.nixosSystem {
           system = system;
           specialArgs = {
-            inherit
-              machine_id
-              mybash
-              localArgs
-              pkgs-unstable
-              ;
+            inherit machine_id mybash localArgs;
             revision = self.shortRev or "dirty";
           };
           modules = [
