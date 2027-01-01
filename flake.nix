@@ -2,8 +2,8 @@
   description = "Configuration NixOS commune";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05"; # stable channel
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable"; # unstable channel
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11"; # stable channel
     mybash = {
       url = "github:dorianleveque/mybash";
       flake = false;
